@@ -1,0 +1,6 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#f3efe8"/>
+  <rect x="30" y="30" width="240" height="240" rx="20" fill="#d8a852"/>
+  <rect x="60" y="60" width="180" height="180" rx="12" fill="#f6f4f0"/>
+  <text x="150" y="160" font-family="Montserrat, sans-serif" font-size="18" text-anchor="middle" fill="#1f1f1f">PIX QR</text>
+</svg>

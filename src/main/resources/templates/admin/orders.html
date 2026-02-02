@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Pedidos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <div th:insert="fragments/admin-nav :: adminNav"></div>
+    <main class="admin-main">
+      <h2>Pedidos</h2>
+      <table class="table" style="margin-top:20px;">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Status</th>
+            <th>Pagamento</th>
+            <th>Total</th>
+            <th>Expira</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="order : ${orders}">
+            <td th:text="${order.code}">CODE</td>
+            <td th:text="${order.status}">PENDENTE</td>
+            <td th:text="${order.paymentMethod}">PIX</td>
+            <td th:text="${#numbers.formatCurrency(order.totalAmount)}">R$ 0,00</td>
+            <td th:text="${order.expiresAt}">--</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

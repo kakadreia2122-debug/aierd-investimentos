@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Confirmação de pedido Aierd Investimentos.">
+  <title th:text="${storeName} + ' | Pedido Confirmado'">Aierd Investimentos | Pedido Confirmado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div th:insert="fragments/header :: siteHeader"></div>
+
+  <section class="section">
+    <div class="container" style="max-width:720px;">
+      <div class="card reveal" data-order-confirmation>
+        <h2>Pedido confirmado</h2>
+        <p>Obrigado por comprar com a Aierd Investimentos. Veja os detalhes do pagamento:</p>
+        <div class="card-grid" style="margin-top:20px;">
+          <div>
+            <strong>Código do pedido</strong>
+            <p data-order-code>--</p>
+          </div>
+          <div>
+            <strong>Total</strong>
+            <p data-order-total>--</p>
+          </div>
+          <div>
+            <strong>Forma de pagamento</strong>
+            <p data-order-method>--</p>
+          </div>
+          <div>
+            <strong>Vencimento</strong>
+            <p data-order-expires>--</p>
+          </div>
+        </div>
+        <div style="margin-top:24px;">
+          <a class="btn" href="/catalogo">Continuar comprando</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div th:insert="fragments/footer :: siteFooter"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>

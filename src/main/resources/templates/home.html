@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aierd Investimentos - e-commerce premium com curadoria financeira, tecnologia e serviços exclusivos.">
+  <meta name="keywords" content="e-commerce, investimentos, loja premium, produtos financeiros">
+  <title th:text="${storeName} + ' | Home'">Aierd Investimentos | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div th:insert="fragments/header :: siteHeader"></div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="badge">E-commerce de alta confiança</span>
+        <h1>Performance, elegância e conversão para sua loja digital.</h1>
+        <p>Na Aierd Investimentos, cada produto é curado para transmitir credibilidade e valor. Experiência fluida, pagamentos inteligentes e gestão eficiente.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn" href="/catalogo">Explorar catálogo</a>
+          <a class="btn btn-outline" href="/sobre">Conhecer a loja</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <h3>Resultados comprovados</h3>
+        <p>+ de 3.000 clientes impactados, conversões acima da média e operação pronta para escalar.</p>
+        <div class="card-grid" style="margin-top:18px;">
+          <div class="card">
+            <h4>Pagamentos seguros</h4>
+            <p>PIX, cartão e boleto com prazos controlados.</p>
+          </div>
+          <div class="card">
+            <h4>Gestão centralizada</h4>
+            <p>Dashboard inteligente com visão total do negócio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Destaques da semana</h2>
+      <p class="section-subtitle reveal">Produtos selecionados para clientes exigentes.</p>
+      <div class="card-grid">
+        <div class="card product-card reveal" th:each="product : ${products}" th:attr="data-category=${product.category != null ? product.category.slug : ''},data-price=${product.price}">
+          <img th:src="${product.imageUrl}" alt="Produto" />
+          <div>
+            <h4 th:text="${product.name}">Produto</h4>
+            <p th:text="${#strings.abbreviate(product.description, 120)}">Descrição</p>
+          </div>
+          <div class="product-meta">
+            <span class="price" th:text="${#numbers.formatCurrency(product.price)}">R$ 0,00</span>
+            <a class="btn btn-outline" th:href="@{'/produto/' + ${product.id}}">Ver detalhes</a>
+          </div>
+          <button class="btn" data-add-to-cart
+            th:attr="data-product-id=${product.id},data-product-name=${product.name},data-product-price=${product.price},data-product-image=${product.imageUrl}">
+            Adicionar ao carrinho
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container promo reveal">
+      <div>
+        <h2>Condições especiais para novos clientes</h2>
+        <p>Até 15% de desconto em pagamentos via PIX com tempo de confirmação rápido e transparente.</p>
+      </div>
+      <div>
+        <a class="btn" href="/catalogo">Aproveitar promoção</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Benefícios da Aierd</h2>
+      <p class="section-subtitle reveal">Por que nossa loja é a escolha certa.</p>
+      <div class="testimonials">
+        <div class="testimonial reveal">
+          <h4>Atendimento humano</h4>
+          <p>Equipe especialista pronta para apoiar cada etapa da compra.</p>
+        </div>
+        <div class="testimonial reveal">
+          <h4>Logística premium</h4>
+          <p>Parcerias estratégicas para entregas rápidas e seguras.</p>
+        </div>
+        <div class="testimonial reveal">
+          <h4>Transparência total</h4>
+          <p>Status de pedidos em tempo real e comunicação clara.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div th:insert="fragments/footer :: siteFooter"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>

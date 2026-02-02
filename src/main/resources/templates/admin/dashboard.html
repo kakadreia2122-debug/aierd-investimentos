@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <div th:insert="fragments/admin-nav :: adminNav"></div>
+    <main class="admin-main">
+      <h2>Dashboard</h2>
+      <div class="card-grid" style="margin-top:20px;">
+        <div class="card">
+          <h4>Total de vendas</h4>
+          <p th:text="${#numbers.formatCurrency(totalSales)}">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h4>Produtos cadastrados</h4>
+          <p th:text="${productCount}">0</p>
+        </div>
+        <div class="card">
+          <h4>Usuários</h4>
+          <p th:text="${userCount}">0</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:32px;">Pedidos recentes</h3>
+      <table class="table" style="margin-top:12px;">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Status</th>
+            <th>Total</th>
+            <th>Pagamento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="order : ${recentOrders}">
+            <td th:text="${order.code}">CODE</td>
+            <td th:text="${order.status}">Status</td>
+            <td th:text="${#numbers.formatCurrency(order.totalAmount)}">R$ 0,00</td>
+            <td th:text="${order.paymentMethod}">PIX</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

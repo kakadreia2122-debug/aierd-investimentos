@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#efe7d6"/>
+      <stop offset="1" stop-color="#b98a3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#g)"/>
+  <rect x="60" y="80" width="520" height="320" rx="24" fill="#ffffff" fill-opacity="0.25"/>
+  <text x="60" y="420" font-family="Montserrat, sans-serif" font-size="30" fill="#1f1f1f">Carteira Alpha</text>
+</svg>

@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Categoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <div th:insert="fragments/admin-nav :: adminNav"></div>
+    <main class="admin-main">
+      <h2 th:text="${category != null ? 'Editar Categoria' : 'Nova Categoria'}">Categoria</h2>
+      <form class="form" method="post" th:action="${category != null} ? @{'/admin/categorias/editar/' + ${category.id}} : @{/admin/categorias}">
+        <div>
+          <label>Nome</label>
+          <input type="text" name="name" th:value="${category != null ? category.name : ''}" required>
+        </div>
+        <div>
+          <label>Slug</label>
+          <input type="text" name="slug" th:value="${category != null ? category.slug : ''}">
+        </div>
+        <div>
+          <label>Descrição</label>
+          <textarea name="description" rows="4" required th:text="${category != null ? category.description : ''}"></textarea>
+        </div>
+        <button class="btn" type="submit">Salvar</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

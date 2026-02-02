@@ -1,0 +1,30 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <section class="section">
+    <div class="container" style="max-width:520px;">
+      <h2 class="section-title">Login Administrador</h2>
+      <form class="form" method="post" action="/admin/login">
+        <div>
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+        <div>
+          <label>Senha</label>
+          <input type="password" name="password" required>
+        </div>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </div>
+  </section>
+</body>
+</html>

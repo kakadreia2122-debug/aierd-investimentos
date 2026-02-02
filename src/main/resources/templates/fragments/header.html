@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <div th:fragment="siteHeader">
+      <div class="topbar">
+        <div class="container">
+          <span>Investimentos inteligentes para seu futuro.</span>
+          <span>Atendimento premium: (11) 4000-0000</span>
+        </div>
+      </div>
+      <nav class="navbar">
+        <div class="container">
+          <a class="brand" href="/" th:text="${storeName}">Aierd Investimentos</a>
+          <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/sobre">Sobre a Loja</a>
+            <a href="/catalogo">Catálogo</a>
+            <a href="/carrinho">Carrinho (<span data-cart-count>0</span>)</a>
+            <a href="/login" th:if="${session.USER_NAME == null}">Login</a>
+            <span th:if="${session.USER_NAME != null}" style="font-weight:600;">
+              Olá, <span th:text="${session.USER_NAME}">Cliente</span>
+            </span>
+            <form th:if="${session.USER_NAME != null}" method="post" action="/auth/logout" style="display:inline;">
+              <button class="btn btn-outline" type="submit">Sair</button>
+            </form>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </body>
+</html>

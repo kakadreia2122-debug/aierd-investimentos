@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Produto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <div th:insert="fragments/admin-nav :: adminNav"></div>
+    <main class="admin-main">
+      <h2 th:text="${product != null ? 'Editar Produto' : 'Novo Produto'}">Produto</h2>
+      <form class="form" method="post" th:action="${product != null} ? @{'/admin/produtos/editar/' + ${product.id}} : @{/admin/produtos}">
+        <div>
+          <label>Nome</label>
+          <input type="text" name="name" th:value="${product != null ? product.name : ''}" required>
+        </div>
+        <div>
+          <label>Slug</label>
+          <input type="text" name="slug" th:value="${product != null ? product.slug : ''}">
+        </div>
+        <div>
+          <label>Descrição</label>
+          <textarea name="description" rows="4" required th:text="${product != null ? product.description : ''}"></textarea>
+        </div>
+        <div>
+          <label>Preço</label>
+          <input type="number" step="0.01" name="price" th:value="${product != null ? product.price : ''}" required>
+        </div>
+        <div>
+          <label>URL da imagem</label>
+          <input type="text" name="imageUrl" th:value="${product != null ? product.imageUrl : ''}" required>
+        </div>
+        <div>
+          <label>Categoria</label>
+          <select name="categoryId" required>
+            <option th:each="category : ${categories}"
+              th:value="${category.id}"
+              th:text="${category.name}"
+              th:selected="${product != null && product.category != null && product.category.id == category.id}">
+            </option>
+          </select>
+        </div>
+        <div>
+          <label>Status</label>
+          <select name="active">
+            <option value="true" th:selected="${product == null || product.active}">Ativo</option>
+            <option value="false" th:selected="${product != null && !product.active}">Inativo</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Salvar</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

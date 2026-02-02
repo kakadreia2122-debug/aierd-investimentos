@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Produtos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <div th:insert="fragments/admin-nav :: adminNav"></div>
+    <main class="admin-main">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Produtos</h2>
+        <a class="btn" href="/admin/produtos/novo">Novo produto</a>
+      </div>
+      <table class="table" style="margin-top:20px;">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Categoria</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="product : ${products}">
+            <td th:text="${product.name}">Produto</td>
+            <td th:text="${#numbers.formatCurrency(product.price)}">R$ 0,00</td>
+            <td th:text="${product.category != null ? product.category.name : '-'}">Categoria</td>
+            <td th:text="${product.active ? 'Ativo' : 'Inativo'}">Ativo</td>
+            <td>
+              <a class="btn btn-outline" th:href="@{'/admin/produtos/editar/' + ${product.id}}">Editar</a>
+              <form th:action="@{'/admin/produtos/excluir/' + ${product.id}}" method="post" style="display:inline;">
+                <button class="btn btn-outline" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</body>
+</html>

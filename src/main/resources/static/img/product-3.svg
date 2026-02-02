@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9e2d2"/>
+      <stop offset="1" stop-color="#c79b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#g)"/>
+  <path d="M80 360 C180 240, 320 420, 520 240" stroke="#fff" stroke-width="28" fill="none" opacity="0.4"/>
+  <text x="60" y="420" font-family="Montserrat, sans-serif" font-size="30" fill="#1f1f1f">Seguro Prime</text>
+</svg>

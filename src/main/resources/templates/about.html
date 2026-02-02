@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça a história, missão e valores da Aierd Investimentos.">
+  <title th:text="${storeName} + ' | Sobre'">Aierd Investimentos | Sobre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div th:insert="fragments/header :: siteHeader"></div>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Nossa história</h2>
+      <p class="section-subtitle reveal">Criamos uma loja que reflete confiança, precisão e visão de longo prazo.</p>
+      <div class="card-grid">
+        <div class="card reveal">
+          <h4>Origem</h4>
+          <p>A Aierd Investimentos nasceu com a missão de entregar experiências digitais que unem estética, tecnologia e performance.</p>
+        </div>
+        <div class="card reveal">
+          <h4>Missão</h4>
+          <p>Transformar o e-commerce em uma plataforma de confiança e crescimento para nossos clientes.</p>
+        </div>
+        <div class="card reveal">
+          <h4>Visão</h4>
+          <p>Ser referência em soluções digitais elegantes e escaláveis no mercado financeiro.</p>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top:40px;">
+        <h2 class="section-title reveal">Valores</h2>
+        <div class="card-grid">
+          <div class="card reveal">
+            <h4>Transparência</h4>
+            <p>Informações claras em todas as etapas da jornada de compra.</p>
+          </div>
+          <div class="card reveal">
+            <h4>Performance</h4>
+            <p>UX rápida e fluida, projetada para converter sem atritos.</p>
+          </div>
+          <div class="card reveal">
+            <h4>Inovação</h4>
+            <p>Estruturas prontas para evoluir com o seu negócio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div th:insert="fragments/footer :: siteFooter"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
